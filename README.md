@@ -36,7 +36,7 @@ This project uses the following key dependencies:
 
 ### 1. Clone the repository
 
-git clone <repo-url>
+git clone https://github.com/r-shanmugam/tech-assessment-rabobank.git
 cd tech-assessment-rabobank
 
 ---
