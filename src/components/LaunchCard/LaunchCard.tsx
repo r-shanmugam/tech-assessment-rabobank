@@ -1,10 +1,10 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import FavoriteIcon from "@mui/icons-material/Favorite";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import "./LaunchCard.css";
-import placeholderCard from "../../assets/placeholder-card.png";
-import type { Launch } from "../../types";
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import './LaunchCard.css';
+import placeholderCard from '../../assets/placeholder-card.png';
+import type { Launch } from '../../types';
 
 interface Props {
   launch: Launch;

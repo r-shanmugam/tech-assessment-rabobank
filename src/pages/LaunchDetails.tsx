@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import "./LaunchDetails.css";
-import placeholderDetail from "../assets/placeholder-detail.png";
-import { getAllLaunches } from "../services/spacexApi";
-import type { Launch } from "../types";
+import { Button, Container } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import './LaunchDetails.css';
+import placeholderDetail from '../assets/placeholder-detail.png';
+import { getAllLaunches } from '../services/spacexApi';
+import type { Launch } from '../types';
 
 const LaunchDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -24,20 +25,20 @@ const LaunchDetails: React.FC = () => {
   };
 
   return (
-    <div className="details-container">
-      <div className="details-left">
-        <img
-          src={launch.links.patch.large}
-          alt={launch.name}
-          onError={handleImageError}
-        />
+    <Container maxWidth="xl" className="main-container">
+      <Button variant="contained" onClick={() => navigate(-1)}>
+        Back
+      </Button>
+      <div className="details-container">
+        <div className="details-left">
+          <img src={launch.links.patch.large} alt={launch.name} onError={handleImageError} />
+        </div>
+        <div className="details-right">
+          <h2>{launch.name}</h2>
+          <p>{launch.details || 'No description available.'}</p>
+        </div>
       </div>
-      <div className="details-right">
-        <h2>{launch.name}</h2>
-        <p>{launch.details || "No description available."}</p>
-        <button onClick={() => navigate(-1)}>Back</button>
-      </div>
-    </div>
+    </Container>
   );
 };
 
