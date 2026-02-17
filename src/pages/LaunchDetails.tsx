@@ -12,7 +12,7 @@ const LaunchDetails: React.FC = () => {
 
   useEffect(() => {
     getAllLaunches().then((data) => {
-      const found = data.find((l) => l.id === id);
+      const found = data.find((item) => item.id === id);
       setLaunch(found || null);
     });
   }, [id]);

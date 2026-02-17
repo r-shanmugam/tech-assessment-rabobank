@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+Tech Assessment 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Packages & Versions
+This project uses the following key dependencies:
 
-Currently, two official plugins are available:
+React (v19.x) – UI framework
+TypeScript (v5.x) – Type safety
+React Router DOM (v6.x) – Navigation and routing
+@mui/icons-material (v7.x) – Material UI icons
+Jest (v29.x) – Testing framework
+ts-jest (v29.x) – TypeScript preprocessor for Jest
+@testing-library/react (v14.x) – React testing utilities
+@testing-library/jest-dom (v6.x) – Custom Jest matchers
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Features
 
-## React Compiler
+Search launches – Search bar to filter SpaceX launches
+Favourites toggle – Mark/unmark launches as favourites
+Launch details page – View detailed information about a launch
+Pagination – Navigate through launch results
+Grid layout – 3-column responsive grid for launch cards
+Image handling – Placeholder images for cards and details
+Navigation – Implemented with React Router DOM
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Navigation
 
-## Expanding the ESLint configuration
+/ → Home page with list of launches
+/launch/:id → Launch details page
+Favourites toggle available on the home page
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+ Setup & Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Clone the repository
+bash
+git clone <repo-url>
+cd tech-assessment-rabobank
+2. Install dependencies
+bash
+npm install
+3. Run development server
+bash
+npm run dev
+This starts the Vite/React dev server (default: http://localhost:5173).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Running Tests
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Ensure test environment is installed
+bash
+npm install --save-dev jest ts-jest @types/jest @testing-library/react @testing-library/jest-dom identity-obj-proxy jest-environment-jsdom
+2. Run tests
+bash
+npm test
+3. Jest Configuration Highlights
+testEnvironment: "jest-environment-jsdom"

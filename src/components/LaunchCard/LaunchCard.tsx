@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -14,25 +14,35 @@ interface Props {
 
 const LaunchCard: React.FC<Props> = ({ launch, toggleFavourite, isFavourite }) => {
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(true);
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     (e.target as HTMLImageElement).src = placeholderCard;
+    setIsLoading(false);
+  };
+
+  const handleImageLoad = () => {
+    setIsLoading(false);
   };
 
   return (
     <div className="launch-card" onClick={() => navigate(`/launch/${launch.id}`)}>
-      <img
-        src={launch.links.patch.small}
-        alt={launch.name}
-        className="launch-image"
-        onError={handleImageError}
-      />
+      <div className="image-wrapper">
+        {isLoading && <div className="loader"></div>}
+        <img
+          src={launch.links.patch.small || placeholderCard}
+          alt={launch.name}
+          className="launch-image"
+          onError={handleImageError}
+          onLoad={handleImageLoad}
+        />
+      </div>
       <div className="card-header">
         <h3>{launch.name}</h3>
         <span
           className="fav-icon"
           onClick={(e) => {
-            e.stopPropagation(); // prevent card click
+            e.stopPropagation();
             toggleFavourite(launch.id);
           }}
         >

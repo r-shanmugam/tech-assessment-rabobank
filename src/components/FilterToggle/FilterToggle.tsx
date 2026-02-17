@@ -9,14 +9,15 @@ interface Props {
 const FilterToggle: React.FC<Props> = ({ showFavourites, onToggle }) => {
   return (
     <div className="filter-toggle">
-      <label>
+      <label className="switch">
         <input
           type="checkbox"
           checked={showFavourites}
           onChange={onToggle}
         />
-        Show only favourites
+        <span className="slider round"></span>
       </label>
+      <span className="label-text">Show only favourites</span>
     </div>
   );
 };

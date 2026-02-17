@@ -25,3 +25,7 @@
   background-color: #ccc;
   cursor: not-allowed;
 }
+
+.main-container{
+  margin-top: 1rem;
+}
